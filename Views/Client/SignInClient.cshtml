@@ -1,0 +1,546 @@
+﻿@* @model ClientSignINViewModel
+
+@{
+	ViewData["Title"] = "Connexion";
+}
+
+
+
+<h2>Connexion Client</h2>
+
+<form asp-action="SignIn" method="post">
+	<label>Email</label>
+	<input asp-for="Email" />
+
+	<label>Mot de passe</label>
+	<input asp-for="Password" type="password" />
+
+	<br /><br />
+
+	<button type="submit">Se connecter</button>
+
+</form>
+ *@
+
+ @model ClientSignINViewModel
+
+@{
+    ViewData["Title"] = "Connexion Client";
+}
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] - SwiftDrop</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+
+
+        /* Container principal */
+        .login-container {
+            display: flex;
+            margin-left: 20%;
+            margin-right: 20%;
+            margin-bottom: 20px;
+            margin-top: 20px;
+            
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(5, 146, 18, 0.15);
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @@keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Panneau de gauche - Illustration */
+        .login-illustration {
+            flex: 1;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-illustration::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%2306D001' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.2;
+        }
+
+        .illustration-content {
+            text-align: center;
+            z-index: 1;
+            max-width: 400px;
+        }
+
+        .illustration-icon {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+            color: var(--light);
+            filter: drop-shadow(0 5px 15px rgba(255, 255, 255, 0.2));
+        }
+
+        .illustration-title {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .illustration-text {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        /* Panneau de droite - Formulaire */
+        .login-form-container {
+            flex: 1;
+            background: var(--white);
+            padding: 4rem 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-header {
+            margin-bottom: 2.5rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+        }
+
+        .logo-icon {
+            color: var(--primary);
+        }
+
+        .form-header h1 {
+            color: var(--gray-dark);
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-subtitle {
+            color: var(--gray);
+            font-size: 1rem;
+        }
+
+        /* Formulaire */
+        .login-form {
+            width: 100%;
+        }
+
+        .form-group {
+            margin-bottom: 1.8rem;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.6rem;
+            font-weight: 600;
+            color: var(--gray-dark);
+            font-size: 0.95rem;
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-with-icon i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background-color: var(--gray-light);
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--primary);
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(6, 208, 1, 0.1);
+        }
+
+        .input-field.error {
+            border-color: var(--error);
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--gray);
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        .password-toggle:hover {
+            color: var(--primary-dark);
+        }
+
+        /* Options supplémentaires */
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .remember-me input {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+        }
+
+        .forgot-password {
+            color: var(--primary-dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .forgot-password:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+
+        /* Bouton de soumission */
+        .submit-btn {
+            width: 100%;
+            padding: 1.1rem;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(6, 208, 1, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(6, 208, 1, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .submit-btn i {
+            font-size: 1.2rem;
+        }
+
+        /* Séparateur */
+        .separator {
+            display: flex;
+            align-items: center;
+            margin: 2rem 0;
+            color: var(--gray);
+        }
+
+        .separator::before,
+        .separator::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background-color: #e0e0e0;
+        }
+
+        .separator span {
+            padding: 0 1rem;
+            font-size: 0.9rem;
+        }
+
+        /* Liens d'inscription */
+        .register-link {
+            text-align: center;
+            margin-top: 2rem;
+            color: var(--gray);
+        }
+
+        .register-link a {
+            color: var(--primary-dark);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .register-link a:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+
+        /* Messages de validation */
+        .validation-summary {
+            background-color: rgba(220, 53, 69, 0.1);
+            border-left: 4px solid var(--error);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            color: var(--error);
+            font-size: 0.9rem;
+        }
+
+        .field-validation-error {
+            display: block;
+            margin-top: 0.5rem;
+            color: var(--error);
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @@media (max-width: 900px) {
+            .login-container {
+                flex-direction: column;
+                max-width: 500px;
+            }
+
+            .login-illustration {
+                padding: 2rem;
+            }
+
+            .illustration-icon {
+                font-size: 3.5rem;
+            }
+
+            .illustration-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        @@media (max-width: 480px) {
+            .login-form-container {
+                padding: 2rem 1.5rem;
+            }
+
+            .form-options {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+
+            .input-field {
+                padding: 0.9rem 0.9rem 0.9rem 2.8rem;
+            }
+        }
+
+        /* Animation du logo */
+        .logo-icon {
+            animation: bounce 2s infinite;
+        }
+        
+        @@keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <!-- Panneau gauche - Illustration -->
+        <div class="login-illustration">
+            <div class="illustration-content">
+                <div class="illustration-icon">
+                    <i class="fas fa-truck-fast"></i>
+                </div>
+                <h2 class="illustration-title">Bienvenue chez SwiftDrop</h2>
+                <p class="illustration-text">
+                    Connectez-vous pour accéder à votre espace client, suivre vos livraisons en temps réel 
+                    et gérer toutes vos commandes en toute simplicité.
+                </p>
+            </div>
+        </div>
+
+        <!-- Panneau droit - Formulaire -->
+        <div class="login-form-container">
+            <div class="form-header">
+                <div class="logo">
+                    <i class="fas fa-shipping-fast logo-icon"></i>
+                    SwiftDrop
+                </div>
+                <h1>Connexion Client</h1>
+                <p class="form-subtitle">Accédez à votre compte pour gérer vos livraisons</p>
+            </div>
+
+            <!-- Messages de validation (si présents dans le modèle) -->
+            @if (ViewData.ModelState.Any(x => x.Value.Errors.Any()))
+            {
+                <div class="validation-summary">
+                    <i class="fas fa-exclamation-circle"></i>
+                    Veuillez corriger les erreurs ci-dessous
+                </div>
+            }
+
+            <form asp-action="SignIn" method="post" class="login-form">
+                <!-- Champ Email -->
+                <div class="form-group">
+                    <label asp-for="Email">Adresse email</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-envelope"></i>
+                        <input asp-for="Email" class="input-field" placeholder="exemple@email.com" />
+                        <span asp-validation-for="Email" class="field-validation-error"></span>
+                    </div>
+                </div>
+
+                <!-- Champ Mot de passe -->
+                <div class="form-group">
+                    <label asp-for="Password">Mot de passe</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-lock"></i>
+                        <input asp-for="Password" type="password" class="input-field" id="passwordField" placeholder="Votre mot de passe" />
+                        <button type="button" class="password-toggle" id="togglePassword">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <span asp-validation-for="Password" class="field-validation-error"></span>
+                    </div>
+                </div>
+
+                
+                <!-- Bouton de connexion -->
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Se connecter
+                </button>
+
+                <!-- Séparateur -->
+                <div class="separator">
+                    <span>Ou</span>
+                </div>
+
+                <!-- Liens supplémentaires -->
+                <div class="register-link">
+                    <p>Vous n'avez pas de compte ? <a asp-action="SignUpClient" >S'inscrire maintenant</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Toggle visibilité mot de passe
+        document.getElementById('togglePassword').addEventListener('click', function() {
+            const passwordField = document.getElementById('passwordField');
+            const icon = this.querySelector('i');
+            
+            if (passwordField.type === 'password') {
+                passwordField.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                passwordField.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        });
+
+        // Animation au focus des champs
+        const inputFields = document.querySelectorAll('.input-field');
+        inputFields.forEach(field => {
+            field.addEventListener('focus', function() {
+                this.parentElement.parentElement.classList.add('focused');
+            });
+            
+            field.addEventListener('blur', function() {
+                this.parentElement.parentElement.classList.remove('focused');
+            });
+        });
+
+        // Validation en temps réel
+        document.querySelector('.login-form').addEventListener('submit', function(e) {
+            let isValid = true;
+            const emailField = document.querySelector('[asp-for="Email"]');
+            const passwordField = document.getElementById('passwordField');
+            
+            // Validation basique côté client
+            if (!emailField.value || !emailField.value.includes('@@')) {
+                emailField.classList.add('error');
+                isValid = false;
+            }
+            
+            if (!passwordField.value || passwordField.value.length < 6) {
+                passwordField.classList.add('error');
+                isValid = false;
+            }
+            
+            if (!isValid) {
+                e.preventDefault();
+                // Afficher un message d'erreur général
+                if (!document.querySelector('.validation-summary')) {
+                    const formHeader = document.querySelector('.form-header');
+                    const errorDiv = document.createElement('div');
+                    errorDiv.className = 'validation-summary';
+                    errorDiv.innerHTML = '<i class="fas fa-exclamation-circle"></i> Veuillez remplir tous les champs correctement';
+                    formHeader.parentNode.insertBefore(errorDiv, formHeader.nextSibling);
+                    
+                    // Animation d'erreur
+                    errorDiv.style.animation = 'shake 0.5s ease-in-out';
+                }
+            }
+        });
+
+        // Animation de secousse
+        const style = document.createElement('style');
+        style.textContent = `
+            @@keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+                20%, 40%, 60%, 80% { transform: translateX(5px); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+
+    <!-- Inclure les scripts de validation ASP.NET si nécessaire -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/3.2.12/jquery.validate.unobtrusive.min.js"></script>
+</body>
+</html>

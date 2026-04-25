@@ -1,0 +1,401 @@
+﻿@model List<Web_SH.Entity.Commande>
+@using static Web_SH.Entity.EtatCommande
+
+<style>
+    .commande-container {
+        --primary-dark: #059212;
+        --primary: #06D001;
+        --primary-light: #9BEC00;
+        --accent: #F3FF90;
+        --gray-dark: #333;
+        --gray: #666;
+        --gray-light: #f5f5f5;
+        --white: #ffffff;
+        --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        --border-radius: 12px;
+        --transition: all 0.3s ease;
+    }
+
+        .commande-container * {
+            box-sizing: border-box;
+        }
+
+    /* Header Section */
+    .commande-header {
+        background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+        color: white;
+        border-radius: var(--border-radius);
+        padding: 1.5rem 2rem;
+        margin-bottom: 2rem;
+        box-shadow: var(--shadow);
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .commande-header-icon {
+        font-size: 2.5rem;
+        background: rgba(255, 255, 255, 0.2);
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .commande-header-content h2 {
+        font-size: 1.8rem;
+        margin-bottom: 0.5rem;
+        font-weight: 700;
+    }
+
+    .commande-header-content p {
+        opacity: 0.9;
+        font-size: 1rem;
+    }
+
+    /* Stats Cards */
+    .commande-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+
+    .stat-card {
+        background: var(--white);
+        border-radius: var(--border-radius);
+        padding: 1.5rem;
+        box-shadow: var(--shadow);
+        border-top: 4px solid var(--primary);
+        transition: var(--transition);
+    }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(6, 208, 1, 0.15);
+        }
+
+    .stat-card-title {
+        font-size: 0.9rem;
+        color: var(--gray);
+        margin-bottom: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .stat-card-value {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--primary-dark);
+        line-height: 1;
+    }
+
+    /* Table Styling */
+    .commande-table-container {
+        background: var(--white);
+        border-radius: var(--border-radius);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        margin-bottom: 2rem;
+    }
+
+    .commande-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+        .commande-table thead {
+            background: linear-gradient(to right, var(--primary-dark), var(--primary));
+        }
+
+        .commande-table th {
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            padding: 1.25rem 1.5rem;
+            text-align: left;
+        }
+
+        .commande-table tbody tr {
+            border-bottom: 1px solid var(--gray-light);
+            transition: var(--transition);
+        }
+
+            .commande-table tbody tr:hover {
+                background-color: rgba(6, 208, 1, 0.05);
+            }
+
+        .commande-table td {
+            padding: 1.25rem 1.5rem;
+            color: var(--gray-dark);
+            font-size: 0.95rem;
+        }
+
+    /* Status Badges */
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.4rem 1rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        min-width: 100px;
+    }
+
+        .status-badge.livree {
+            background-color: rgba(5, 146, 18, 0.15);
+            color: var(--primary-dark);
+            border: 1px solid rgba(5, 146, 18, 0.3);
+        }
+
+        .status-badge.en-attente {
+            background-color: rgba(255, 165, 0, 0.15);
+            color: #cc8400;
+            border: 1px solid rgba(255, 165, 0, 0.3);
+        }
+
+        .status-badge.encours {
+            background-color: rgba(0, 123, 255, 0.15);
+            color: #0062cc;
+            border: 1px solid rgba(0, 123, 255, 0.3);
+        }
+
+        .status-badge.annulee {
+            background-color: rgba(220, 53, 69, 0.15);
+            color: #dc3545;
+            border: 1px solid rgba(220, 53, 69, 0.3);
+        }
+
+    /* Amount Styling */
+    .commande-amount {
+        font-weight: 700;
+        color: var(--primary-dark);
+        font-size: 1.1rem;
+    }
+
+        .commande-amount::after {
+            content: " Dhs";
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+    /* Order Number */
+    .commande-number {
+        font-weight: 600;
+        color: var(--primary-dark);
+        font-family: 'Courier New', monospace;
+        font-size: 1rem;
+    }
+
+    /* Date Styling */
+    .commande-date {
+        font-weight: 500;
+        color: var(--gray-dark);
+    }
+
+    /* No Orders State */
+    .no-orders {
+        text-align: center;
+        padding: 4rem 2rem;
+        background: var(--white);
+        border-radius: var(--border-radius);
+        box-shadow: var(--shadow);
+    }
+
+    .no-orders-icon {
+        font-size: 4rem;
+        color: var(--primary-light);
+        margin-bottom: 1.5rem;
+    }
+
+    .no-orders h3 {
+        color: var(--primary-dark);
+        margin-bottom: 1rem;
+        font-size: 1.5rem;
+    }
+
+    .no-orders p {
+        color: var(--gray);
+        max-width: 400px;
+        margin: 0 auto 2rem;
+        line-height: 1.6;
+    }
+
+    .action-btn {
+        background: var(--primary);
+        color: white;
+        border: none;
+        padding: 0.75rem 2rem;
+        border-radius: 6px;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: var(--transition);
+        cursor: pointer;
+    }
+
+        .action-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            color: white;
+            text-decoration: none;
+        }
+
+    /* Responsive Design */
+    @@media (max-width: 768px) {
+        .commande-header {
+            padding: 1.25rem 1.5rem;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .commande-header-icon {
+            width: 50px;
+            height: 50px;
+            font-size: 2rem;
+        }
+
+        .commande-header-content h2 {
+            font-size: 1.5rem;
+        }
+
+        .commande-stats {
+            grid-template-columns: 1fr;
+        }
+
+        .commande-table {
+            display: block;
+            overflow-x: auto;
+        }
+
+            .commande-table th,
+            .commande-table td {
+                padding: 1rem;
+                font-size: 0.9rem;
+            }
+
+        .status-badge {
+            min-width: 80px;
+            font-size: 0.75rem;
+            padding: 0.3rem 0.8rem;
+        }
+    }
+
+    @@media (max-width: 576px) {
+        .commande-header {
+            padding: 1rem 1.25rem;
+        }
+
+        .commande-table th,
+        .commande-table td {
+            padding: 0.75rem;
+            font-size: 0.85rem;
+        }
+
+        .commande-amount {
+            font-size: 1rem;
+        }
+    }
+</style>
+
+<div class="commande-container">
+    <!-- Header Section -->
+    <div class="commande-header">
+        <div class="commande-header-icon">
+            📦
+        </div>
+        <div class="commande-header-content">
+            <h2>Mes commandes</h2>
+            <p>Retrouvez toutes vos commandes passées</p>
+        </div>
+    </div>
+
+    <!-- Statistics -->
+    <div class="commande-stats">
+        <div class="stat-card">
+            <div class="stat-card-title">Total des commandes</div>
+            <div class="stat-card-value">@Model.Count</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-card-title">Montant total</div>
+            <div class="stat-card-value">@Model.Sum(c => c.TotalCommande).ToString("0.00")</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-card-title">Commandes livrées</div>
+            <div class="stat-card-value">@Model.Count(c => c.Etat == Livree)</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-card-title">En attente</div>
+            <div class="stat-card-value">@Model.Count(c => c.Etat == En_attente)</div>
+        </div>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <!-- No Orders State -->
+        <div class="no-orders">
+            <div class="no-orders-icon">
+                📭
+            </div>
+            <h3>Aucune commande trouvée</h3>
+            <p>Vous n'avez pas encore passé de commande. Découvrez nos produits et faites votre première commande !</p>
+            <a asp-controller="Produit" asp-action="ListProduit" class="action-btn">
+                Voir les produits
+            </a>
+        </div>
+    }
+    else
+    {
+        <!-- Orders Table -->
+        <div class="commande-table-container">
+            <table class="commande-table">
+                <thead>
+                    <tr>
+                        <th>Numéro de commande</th>
+                        <th>Date</th>
+                        <th>Montant total</th>
+                        <th>État</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var cmd in Model)
+                    {
+                        <tr>
+                            <td>
+                                <span class="commande-number">@cmd.Numero_Commande</span>
+                            </td>
+                            <td>
+                                <span class="commande-date">@cmd.DateCommande.ToString("dd/MM/yyyy")</span>
+                            </td>
+                            <td>
+                                <span class="commande-amount">@cmd.TotalCommande.ToString("0.00")</span>
+                            </td>
+                            <td>
+                                @{
+                                    var statusClass = cmd.Etat switch
+                                    {
+                                        Livree => "livree",
+                                        En_attente => "en-attente",
+                                        _ => "en-attente"
+                                    };
+                                }
+                                <span class="status-badge @statusClass">
+                                    @cmd.Etat.ToString().Replace("_", " ")
+                                </span>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

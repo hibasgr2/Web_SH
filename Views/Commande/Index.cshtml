@@ -1,0 +1,16 @@
+﻿@model Web_SH.Entity.Panier
+
+@foreach (var l in Model.Lignes)
+{
+    <form asp-action="ModifierQuantite" method="post">
+        <input type="hidden" name="ligneId" value="@l.Id" />
+        <input type="number" name="quantite" value="@l.Quantite" min="1" />
+        <button>Mettre à jour</button>
+    </form>
+}
+
+<h3>Total : @Model.Lignes.Sum(l => l.PrixUnitaire) Dhs</h3>
+
+<form asp-action="Valider" method="post">
+    <button class="btn btn-success">Valider commande</button>
+</form>

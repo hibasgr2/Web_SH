@@ -1,0 +1,135 @@
+﻿@model Web_SH.Entity.Client;
+ @using System.Security.Claims
+
+
+@{
+    ViewData["Title"] = "Accueil";
+    var successMessage = TempData["SuccessMessage"] as string;
+}
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] - SwiftDrop</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+</head>
+<body>
+ 
+    <!-- Main Content -->
+    <main class="main-container">
+        <div class="hero-card">
+            <!-- Success Message -->
+            @if (!string.IsNullOrEmpty(successMessage))
+            {
+                <div class="alert alert-success">
+                    <i class="fas fa-check-circle alert-icon"></i>
+                    <span>@successMessage</span>
+                </div>
+            }
+
+            <!-- Welcome Section -->
+            @if (User.Identity.IsAuthenticated)
+            {
+                <div class="alert alert-welcome">
+                    <i class="fas fa-user-circle alert-icon"></i>
+                    <div>
+                        <h3>Bienvenue, @User.Identity.Name !</h3>
+                        <h3>@User.FindFirst(ClaimTypes.Email)?.Value</h3>
+
+                        <p>Votre tableau de bord est prêt. Suivez vos livraisons en temps réel.</p>
+                    </div>
+                </div>
+
+                <div class="action-section">
+                    <h2>Que souhaitez-vous faire ?</h2>
+                    <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 1.5rem; flex-wrap: wrap;">
+                        <a asp-controller="Commandes" asp-action="MesCommandesEnattente" class="btn btn-primary">
+                            <i class="fas fa-map-marked-alt"></i> Suivre mes livraison
+                        </a>
+                        <a asp-action="ListProduit" asp-controller="Produit" class="btn btn-outline">
+                            <i class="fas fa-history"></i> Effectuer une Commande
+                        </a>
+                        <a asp-controller="Commandes" asp-action="MesCommandesLivree" class="btn btn-outline">
+                            <i class="fas  fa-clipboard-check"></i> Commandes livrees
+                        </a>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="hero-icon">
+                    <i class="fas fa-shipping-fast"></i>
+                </div>
+                
+                <h1>Livraison Rapide & Écologique</h1>
+                
+                <p class="tagline">
+                    SwiftDrop révolutionne la livraison avec des solutions rapides, fiables et respectueuses de l'environnement. 
+                    Rejoignez notre communauté de clients satisfaits.
+                </p>
+
+                <div class="action-section">
+                    <h2>Commencez votre expérience</h2>
+                    <p style="margin-bottom: 1.5rem;">Connectez-vous pour accéder à tous nos services</p>
+                    <a asp-action="SignInClient" asp-controller="Client" class="btn btn-primary">
+                        <i class="fas fa-sign-in-alt"></i> Se connecter
+                    </a>
+                    <p style="margin-top: 1rem; color: var(--gray);">
+                        Nouveau client ? <a asp-action="SignUpClient" asp-controller="Client" style="color: var(--primary-dark); font-weight: 600;">Inscrivez-vous ici</a>
+                    </p>
+                </div>
+            }
+
+            <!-- Features -->
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Rapidité</h3>
+                    <p>Livraison express en moins de 24h</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Écologique</h3>
+                    <p>Véhicules électriques et emballages recyclés</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Sécurité</h3>
+                    <p>Suivi en temps réel et assurance incluse</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+   
+    <script>
+        // Animation pour les alertes
+        document.addEventListener('DOMContentLoaded', function() {
+            const alerts = document.querySelectorAll('.alert');
+            alerts.forEach((alert, index) => {
+                alert.style.animationDelay = `${index * 0.1}s`;
+            });
+            
+            // Effet de survol pour les boutons
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(button => {
+                button.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-3px)';
+                });
+                button.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

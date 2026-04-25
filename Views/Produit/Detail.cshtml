@@ -1,0 +1,327 @@
+﻿@model ProduitViewModel
+
+@{
+    ViewData["Title"] = Model.Nom_Produit;
+    var produit = Model;
+}
+
+<div class="product-container">
+    <!-- Image Produit -->
+    <div class="product-gallery">
+        <div class="image-wrapper">
+            <img src="@(string.IsNullOrEmpty(produit.Image_Produit) ? $"https://placehold.co/600x600/06D001/ffffff?text={Uri.EscapeDataString(produit.Nom_Produit)}" : Url.Content(produit.Image_Produit))"
+                 alt="@produit.Nom_Produit" class="product-image" />
+        </div>
+        <div class="product-badges">
+            
+            <span class="badge stock" >
+                @(produit.StockProduit > 0 ? "En stock" : "Rupture")
+            </span>
+
+        </div>
+    </div>
+
+    <!-- Détails Produit -->
+    <div class="product-details">
+        <span class="product-category">Categorie de produit: @produit.Categorie.Nom</span>
+        <span class="product-category">Quantite: @produit.StockProduit</span>
+        
+        <h1 class="product-name">Nom de produit: @produit.Nom_Produit</h1>
+        <div class="price-container">
+            <span class="current-price">Prix: @produit.Prix_unitaire.ToString("0.00")Dh</span>
+        </div>
+
+        <div class="product-description">
+            @if (!string.IsNullOrEmpty(produit.Description))
+            {
+                <p>Description: @produit.Description</p>
+            }
+            else
+            {
+                <p class="no-description">Aucune description disponible</p>
+            }
+        </div>
+
+        <div class="shipping-options">
+            <div class="shipping-option">
+                <i class="fas fa-shipping-fast"></i>
+                <div>
+                    <span class="option-title">Livraison gratuite</span>
+                    <span class="option-desc">24H</span>
+                </div>
+            </div>
+            <div class="shipping-option">
+                <i class="fas fa-exchange-alt"></i>
+                <div>
+                    <span class="option-title">Retours gratuits</span>
+                    <span class="option-desc">30 jours</span>
+                </div>
+            </div>
+        </div>
+
+        
+        
+
+        @if (@produit.StockProduit > 0)
+        {
+           
+            <form asp-controller="Panier" asp-action="Ajouter" method="post">
+                <input type="hidden" name="produitId" value="@produit.Id" />
+                <button type="submit" class="add-to-cart-btn">Ajouter</button>
+            </form>
+
+        }
+        else
+        {
+
+            <button class="add-to-cart-btn" title="Rupture" style="background-color:gainsboro" disabled>
+                <i class="fas fa-shopping-cart"></i>
+            </button>
+        }
+    </div>
+</div>
+
+<style>
+    :root {
+        --primary: #06D001;
+        --primary-dark: #059212;
+        --primary-light: #9BEC00;
+        --accent: #F3FF90;
+        --background: #ffffff;
+        --surface: #f8f9fa;
+        --text-primary: #1a1a1a;
+        --text-secondary: #666;
+        --border: #e0e0e0;
+        --shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        --radius: 12px;
+        --transition: all 0.2s ease;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background: var(--surface);
+        color: var(--text-primary);
+        line-height: 1.5;
+        padding: 20px;
+    }
+
+    .product-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        background: var(--background);
+        border-radius: var(--radius);
+        padding: 30px;
+        box-shadow: var(--shadow);
+        margin-top: 20px;
+    }
+
+    .product-gallery {
+        position: relative;
+    }
+
+    .image-wrapper {
+        background: var(--accent);
+        border-radius: var(--radius);
+        overflow: hidden;
+        aspect-ratio: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+    }
+
+    .product-image {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        transition: var(--transition);
+    }
+
+    .product-badges {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .badge {
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .badge.discount {
+        background: var(--primary-dark);
+        color: white;
+    }
+
+    .badge.stock {
+        background: var(--primary);
+        color: white;
+    }
+
+    .product-details {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .product-category {
+        display: inline-block;
+        padding: 6px 16px;
+        background: var(--surface);
+        color: var(--primary);
+        border-radius: 20px;
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    .product-name {
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.2;
+        color: var(--text-primary);
+    }
+
+    .price-container {
+        margin: 10px 0;
+    }
+
+    .current-price {
+        font-size: 32px;
+        font-weight: 700;
+        color: var(--primary-dark);
+    }
+
+    .product-description {
+        padding-top: 20px;
+        border-top: 1px solid var(--border);
+    }
+
+    .product-description p {
+        color: var(--text-secondary);
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    .no-description {
+        color: var(--text-secondary);
+        font-style: italic;
+        opacity: 0.7;
+    }
+
+    .shipping-options {
+        display: flex;
+        gap: 20px;
+        padding: 20px 0;
+        border-top: 1px solid var(--border);
+    }
+
+    .shipping-option {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex: 1;
+    }
+
+    .shipping-option i {
+        color: var(--primary);
+        font-size: 20px;
+        width: 24px;
+    }
+
+    .option-title {
+        display: block;
+        font-size: 14px;
+        color: var(--text-secondary);
+    }
+
+    .option-desc {
+        display: block;
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--text-primary);
+    }
+
+    .add-to-cart-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        width: 100%;
+        padding: 18px 24px;
+        background: var(--primary);
+        color: white;
+        border: none;
+        border-radius: var(--radius);
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+        margin-top: auto;
+    }
+
+    .add-to-cart-btn:hover {
+        background: var(--primary-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(6, 208, 1, 0.2);
+    }
+
+    .add-to-cart-btn:active {
+        transform: translateY(0);
+    }
+
+    @@media (max-width: 768px) {
+        .product-container {
+            grid-template-columns: 1fr;
+            gap: 30px;
+            padding: 20px;
+        }
+        
+        .product-name {
+            font-size: 24px;
+        }
+        
+        .current-price {
+            font-size: 28px;
+        }
+        
+        .shipping-options {
+            flex-direction: column;
+            gap: 15px;
+        }
+    }
+
+    @@media (max-width: 480px) {
+        body {
+            padding: 10px;
+        }
+        
+        .product-container {
+            padding: 15px;
+        }
+        
+        .product-name {
+            font-size: 22px;
+        }
+        
+        .add-to-cart-btn {
+            padding: 16px 20px;
+        }
+    }
+</style>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
